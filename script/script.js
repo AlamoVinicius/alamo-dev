@@ -55,16 +55,20 @@ const translations = {
     exp_jurify_b4:   "Arquitetura de sistemas, regras de negócio e controle de deploys",
 
     proj_tag:           "// projetos",
-    proj_title:         "Projetos",
-    proj_desc:          "Os projetos mais recentes são proprietários e confidenciais. Veja os projetos públicos e de estudo no GitHub.",
+    proj_title:         "Produtos que construí e opero",
+    proj_desc:          "Três produtos em produção, do banco de dados à loja de apps. Clique em um projeto para ver o case completo.",
+    proj_live:          "Em produção",
+    proj_play:          "Google Play",
+    proj_read_case:     "Ler o case",
+    proj_more_title:    "Outros trabalhos",
+    proj_juriweb_desc:  "Gestão jurídica para escritórios: processos monitorados nos tribunais, workflow em Kanban com agenda e um módulo financeiro completo.",
+    proj_caixinha_desc: "O desafio da meta, digital: o app sorteia uma cartela de depósitos que soma exatamente o valor que você quer juntar, sozinho ou a dois.",
+    proj_manejei_desc:  "App de gestão de rebanho offline-first: funciona no curral sem sinal e sincroniza sozinho quando a internet volta.",
     proj_confidential:  "Confidencial",
-    proj_wip:           "Em desenvolvimento",
     proj_pagcorp_title: "Plataforma PagCorp",
     proj_pagcorp_desc:  "Sistema de gestão financeira corporativa para emissão de cartões, controle de despesas e contas de pagamento. Aplicação mobile (iOS & Android) e web para mais de 5.000 empresas.",
     proj_jurify_title:  "Sistema Jurify",
     proj_jurify_desc:   "Plataforma legaltech com CRM jurídico, dashboards de acompanhamento processual e aplicativo mobile para gestão de processos em tempo real.",
-    proj_ai_title:      "AI Tool Integration",
-    proj_ai_desc:       "Arquitetura orientada a ferramentas com modelos de linguagem interpretando linguagem natural e interagindo com APIs e serviços via MCP (Model Context Protocol).",
     proj_github_title:  "Mais projetos no GitHub",
     proj_github_desc:   "Projetos open-source, experimentos e estudos disponíveis publicamente.",
     proj_github_btn:    "Ver GitHub",
@@ -136,16 +140,20 @@ const translations = {
     exp_jurify_b4:   "System architecture, business rules definition, and deployment management",
 
     proj_tag:           "// projects",
-    proj_title:         "Projects",
-    proj_desc:          "Most recent projects are proprietary and confidential. Check public and study projects on GitHub.",
+    proj_title:         "Products I build and run",
+    proj_desc:          "Three products in production, from the database to the app store. Click a project to read the full case study (in Portuguese).",
+    proj_live:          "Live",
+    proj_play:          "Google Play",
+    proj_read_case:     "Read the case study",
+    proj_more_title:    "Other work",
+    proj_juriweb_desc:  "Legal practice management: court cases monitored automatically, a Kanban workflow with calendar and a full financial module.",
+    proj_caixinha_desc: "The savings challenge, digital: the app draws a card of deposits that adds up to exactly the amount you want to save, alone or as a couple.",
+    proj_manejei_desc:  "Offline-first cattle management app: works in the field with no signal and syncs on its own when the connection comes back.",
     proj_confidential:  "Confidential",
-    proj_wip:           "In development",
     proj_pagcorp_title: "PagCorp Platform",
     proj_pagcorp_desc:  "Corporate financial management system for card issuance, expense control, and payment accounts. Mobile (iOS & Android) and web application for 5,000+ companies.",
     proj_jurify_title:  "Jurify System",
     proj_jurify_desc:   "Legaltech platform with legal CRM, procedural tracking dashboards, and mobile app for real-time legal process management.",
-    proj_ai_title:      "AI Tool Integration",
-    proj_ai_desc:       "Tool-oriented architecture with language models interpreting natural language and dynamically interacting with APIs and services via MCP (Model Context Protocol).",
     proj_github_title:  "More projects on GitHub",
     proj_github_desc:   "Open-source projects, experiments and studies publicly available.",
     proj_github_btn:    "View GitHub",
@@ -267,6 +275,29 @@ new IntersectionObserver(entries => {
       })
     }, { threshold: 0.3, rootMargin: '-68px 0px 0px 0px' }).observe(s)
   )
+
+/* ================================================
+   LAZY VIDEOS (play only while visible)
+================================================ */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+document.querySelectorAll('.lazy-video').forEach(video => {
+  if (reduceMotion) return
+  new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        video.play().catch(() => {})
+      } else {
+        video.pause()
+      }
+    })
+  }, { threshold: 0.35 }).observe(video)
+})
+
+/* ================================================
+   FOOTER YEAR
+================================================ */
+const yearEl = document.getElementById('year')
+if (yearEl) yearEl.textContent = new Date().getFullYear()
 
 /* ================================================
    CONTACT FORM

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JuriWeb — Case | Álamo Vinícius</title>
+  <meta name="description" content="Como construí o JuriWeb: gestão jurídica com workflow em Kanban, agenda, financeiro com anexos e monitoramento de processos. React, .NET 8 e PostgreSQL.">
+  <meta property="og:title" content="JuriWeb — Case | Álamo Vinícius">
+  <meta property="og:description" content="Gestão jurídica com workflow, agenda e financeiro. React + .NET 8 + PostgreSQL.">
+  <meta property="og:image" content="../img/projects/juriweb/workflow-board.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/case.css" />
+  <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon">
+</head>
+
+<body class="case-page" style="--case-accent:#38bdf8">
+
+  <header class="navbar-wrapper" id="navbar">
+    <nav class="navbar">
+      <a class="nav-logo" href="../index.html"><span class="bracket">&lt;</span>AV<span class="bracket">/&gt;</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html#about" class="nav-link">Sobre</a></li>
+        <li><a href="../index.html#projects" class="nav-link active">Projetos</a></li>
+        <li><a href="../index.html#contact" class="nav-link">Contato</a></li>
+        <li><a href="../docs/Profile.pdf" download class="nav-cta"><i class="bi bi-download"></i> CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="case-back"><i class="bi bi-arrow-left"></i> voltar aos projetos</a>
+        <div class="case-head">
+          <div>
+            <div class="case-kicker">SaaS · Legaltech</div>
+            <h1 class="case-title">JuriWeb</h1>
+            <p class="case-lead">
+              Sistema de gestão para escritórios de advocacia: processos monitorados nos tribunais, prazos num
+              workflow em Kanban com agenda e um financeiro completo, com recorrências, parcelas e comprovantes.
+            </p>
+          </div>
+          <div class="case-actions">
+            <a href="https://www.juriweb.com.br" target="_blank" rel="noopener" class="btn btn-primary"><i class="bi bi-box-arrow-up-right"></i> Ver em produção</a>
+            <a href="https://app.juriweb.com.br" target="_blank" rel="noopener" class="btn btn-outline"><i class="bi bi-window"></i> Abrir o app</a>
+          </div>
+        </div>
+
+        <dl class="case-meta">
+          <div><dt>Papel</dt><dd>Full stack</dd></div>
+          <div><dt>Status</dt><dd>Em produção</dd></div>
+          <div><dt>Plataforma</dt><dd>Web (SaaS)</dd></div>
+          <div><dt>Cobrança</dt><dd>Stripe + créditos</dd></div>
+        </dl>
+
+        <div class="case-video">
+          <video class="lazy-video" muted loop playsinline controls preload="none" poster="../img/projects/juriweb/poster.webp">
+            <source src="../media/juriweb.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="container case-layout">
+        <article class="case-article">
+
+          <section>
+            <h2><span class="num">01</span>O problema</h2>
+            <p>
+              Escritório pequeno e médio costuma viver entre o site do tribunal, planilha de prazos, grupo de
+              WhatsApp e uma pasta de comprovantes. Prazo perdido custa caro, e ninguém sabe ao certo quanto o
+              escritório faturou no mês.
+            </p>
+            <p>
+              O JuriWeb junta isso num lugar só. O advogado <strong>consulta processos por CNJ, OAB ou nome</strong>,
+              liga o <strong>monitoramento automático</strong> de tribunais e do Diário Oficial, organiza o trabalho
+              da equipe num <strong>workflow</strong> e controla o <strong>financeiro</strong> do escritório. Tudo é
+              multi-organização, com papéis e permissões por usuário.
+            </p>
+          </section>
+
+          <section>
+            <h2><span class="num">02</span>Workflow: o coração do dia a dia</h2>
+            <p>
+              O board é um Kanban com colunas configuráveis. Cada tarefa tem prioridade, categorias coloridas,
+              prazo, responsáveis, checklist, anexos e comentários com menções: <code>@</code> chama uma pessoa e
+              <code>#</code> linka um processo. Uma notificação abre a tarefa direto, por deep link.
+            </p>
+            <figure class="case-figure">
+              <img src="../img/projects/juriweb/workflow-board.webp" alt="Board do workflow com colunas A fazer, Em andamento, Revisão e Concluído" loading="lazy"
+                data-zoom="../img/projects/juriweb/workflow-board.webp" data-caption="Workflow em Kanban: prioridade, categorias, prazos e progresso do checklist no card">
+              <figcaption>Board com prioridade, categorias, prazo e progresso do checklist direto no card.</figcaption>
+            </figure>
+            <p>
+              A mesma base alimenta a <strong>agenda</strong> (FullCalendar), que mostra prazos e audiências por mês,
+              semana ou dia. Eventos podem se repetir, com exceções por ocorrência.
+            </p>
+            <figure class="case-figure">
+              <img src="../img/projects/juriweb/agenda.webp" alt="Agenda mensal com tarefas e audiências" loading="lazy"
+                data-zoom="../img/projects/juriweb/agenda.webp" data-caption="Agenda: as tarefas do board aparecem no calendário pelo vencimento">
+            </figure>
+          </section>
+
+          <section>
+            <h2><span class="num">03</span>Financeiro com comprovante anexado</h2>
+            <p>
+              Escritório não tem só honorário avulso. Tem retainer mensal, acordo parcelado em 6x, entrada paga
+              por Pix e o resto no boleto. O módulo financeiro modela isso de verdade:
+            </p>
+            <ul>
+              <li>Lançamentos <strong>únicos, recorrentes ou parcelados</strong>, de receita ou despesa.</li>
+              <li><strong>Pagamentos parciais</strong> por parcela, com status pendente, pago, parcialmente pago, atrasado e cancelado.</li>
+              <li>Categorias padrão do sistema mais categorias próprias de cada escritório.</li>
+              <li><strong>Comprovantes anexados</strong> ao lançamento ou a uma parcela específica, guardados no Cloudflare R2.</li>
+              <li>Indicadores: fluxo de caixa dos últimos 6 meses, distribuição por categoria e exportação.</li>
+            </ul>
+            <figure class="case-figure">
+              <img src="../img/projects/juriweb/financeiro-indicadores.webp" alt="Indicadores financeiros com gráfico de fluxo de caixa e donut por categoria" loading="lazy"
+                data-zoom="../img/projects/juriweb/financeiro-indicadores.webp" data-caption="Indicadores: fluxo de caixa de 6 meses e distribuição por categoria">
+              <figcaption>Fluxo de caixa e receitas e despesas por categoria.</figcaption>
+            </figure>
+          </section>
+
+          <section>
+            <h2><span class="num">04</span>Arquitetura</h2>
+            <p>
+              No front, <strong>React 18 + Vite</strong> com <strong>TanStack Router e Query</strong>, em camadas
+              <code>View → Hook (ViewModel) → UseCase → Repository</code>. Toda resposta da API passa por um schema
+              <strong>Zod</strong> antes de chegar na tela. Assim, um contrato quebrado vira erro claro no repositório,
+              e não um <code>undefined</code> perdido na UI.
+            </p>
+            <p>
+              No back, uma API <strong>.NET 8 com Minimal APIs</strong> num monólito modular organizado por
+              <em>vertical slices</em>, com <strong>EF Core + PostgreSQL</strong>, cache em Redis/Valkey, jobs em
+              <code>BackgroundService</code> e deploy em Docker (Easypanel + Traefik). A assinatura usa Stripe
+              (Checkout e Customer Portal hospedados) junto com uma carteira de créditos, consumida nas consultas
+              aos tribunais.
+            </p>
+          </section>
+
+          <section>
+            <h2><span class="num">05</span>Desafios técnicos</h2>
+            <div class="challenges">
+              <div class="challenge">
+                <h4><i class="bi bi-bell"></i> Lembrete que não duplica</h4>
+                <p>O job de lembretes expande recorrências da agenda respeitando exceções por ocorrência. Ele é idempotente: índice único mais <code>INSERT … ON CONFLICT DO NOTHING</code>, com todo o cálculo em UTC.</p>
+              </div>
+              <div class="challenge">
+                <h4><i class="bi bi-arrow-repeat"></i> Recorrência sem fim</h4>
+                <p>Lançamento "indeterminado" não pode gerar parcelas infinitas. Um serviço mantém uma janela rolante de ocorrências já materializadas à frente.</p>
+              </div>
+              <div class="challenge">
+                <h4><i class="bi bi-plug"></i> API de tribunais em duas versões</h4>
+                <p>A integração com o Escavador cobre V1 e V2. A criação de monitoramentos migrou para a V2, mas a remoção cai na V1 em caso de 404/410, para não deixar monitoramento legado órfão. O custo é controlado por créditos.</p>
+              </div>
+              <div class="challenge">
+                <h4><i class="bi bi-building"></i> Multi-organização</h4>
+                <p>O mesmo usuário pode estar em vários escritórios. Trocar de organização limpa o cache do React Query, e as permissões são granulares por papel.</p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2><span class="num">06</span>Galeria</h2>
+            <p>Telas reais do ambiente de homologação, com dados de exemplo. Nomes de partes e números de processo foram borrados.</p>
+            <div class="gallery">
+              <button data-zoom="../img/projects/juriweb/workflow-board.webp" data-caption="Workflow em Kanban"><img src="../img/projects/juriweb/workflow-board.webp" alt="Workflow em Kanban" loading="lazy"><span>Workflow em Kanban</span></button>
+              <button data-zoom="../img/projects/juriweb/task.webp" data-caption="Detalhe da tarefa: categorias, prazo, notas e comentários"><img src="../img/projects/juriweb/task.webp" alt="Detalhe da tarefa" loading="lazy"><span>Detalhe da tarefa</span></button>
+              <button data-zoom="../img/projects/juriweb/agenda.webp" data-caption="Agenda mensal"><img src="../img/projects/juriweb/agenda.webp" alt="Agenda" loading="lazy"><span>Agenda</span></button>
+              <button data-zoom="../img/projects/juriweb/financeiro-lancamentos.webp" data-caption="Financeiro: lançamentos, recorrências e parcelas"><img src="../img/projects/juriweb/financeiro-lancamentos.webp" alt="Lançamentos financeiros" loading="lazy"><span>Lançamentos financeiros</span></button>
+              <button data-zoom="../img/projects/juriweb/financeiro-indicadores.webp" data-caption="Indicadores financeiros"><img src="../img/projects/juriweb/financeiro-indicadores.webp" alt="Indicadores financeiros" loading="lazy"><span>Indicadores</span></button>
+              <button data-zoom="../img/projects/juriweb/financeiro-anexos.webp" data-caption="Lançamento com comprovantes anexados"><img src="../img/projects/juriweb/financeiro-anexos.webp" alt="Comprovantes anexados" loading="lazy"><span>Comprovantes anexados</span></button>
+              <button data-zoom="../img/projects/juriweb/processos.webp" data-caption="Processos com monitoramento (dados borrados)"><img src="../img/projects/juriweb/processos.webp" alt="Lista de processos" loading="lazy"><span>Processos monitorados</span></button>
+              <button data-zoom="../img/projects/juriweb/processo-detalhe.webp" data-caption="Detalhe do processo (dados borrados)"><img src="../img/projects/juriweb/processo-detalhe.webp" alt="Detalhe do processo" loading="lazy"><span>Detalhe do processo</span></button>
+            </div>
+          </section>
+
+          <section>
+            <h2><span class="num">07</span>O que eu levo desse projeto</h2>
+            <p>
+              Software jurídico tem pouca margem para "quase certo". Um lembrete duplicado irrita, mas um lembrete que
+              não sai faz alguém perder prazo. Isso me fez tratar <strong>idempotência, fuso horário e contratos
+              de API</strong> como parte da feature, e não como detalhe de implementação.
+            </p>
+          </section>
+        </article>
+
+        <aside class="case-aside">
+          <div class="aside-card">
+            <h3>Stack</h3>
+            <dl class="stack-list">
+              <div><dt>Front-end</dt><dd><span>React 18</span><span>Vite</span><span>TanStack Router</span><span>TanStack Query</span><span>Zod</span><span>Tailwind</span><span>shadcn/ui</span></dd></div>
+              <div><dt>Back-end</dt><dd><span>.NET 8</span><span>Minimal APIs</span><span>EF Core</span><span>PostgreSQL</span><span>Redis</span></dd></div>
+              <div><dt>Integrações</dt><dd><span>Stripe</span><span>Escavador</span><span>Cloudflare R2</span><span>Mailjet</span></dd></div>
+              <div><dt>Infra e testes</dt><dd><span>Docker</span><span>Traefik</span><span>Vitest</span><span>Playwright</span></dd></div>
+            </dl>
+          </div>
+          <div class="aside-card">
+            <h3>Links</h3>
+            <div class="aside-links">
+              <a href="https://www.juriweb.com.br" target="_blank" rel="noopener"><i class="bi bi-globe2"></i> juriweb.com.br</a>
+              <a href="https://app.juriweb.com.br" target="_blank" rel="noopener"><i class="bi bi-window"></i> app.juriweb.com.br</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="case-next">
+      <div class="container next-grid">
+        <a class="next-link" href="caixinha.html"><div><small>Próximo projeto</small><strong>Caixinha · Bora Juntar</strong></div><i class="bi bi-arrow-right"></i></a>
+        <a class="next-link" href="manejei.html"><div><small>Também veja</small><strong>Manejei</strong></div><i class="bi bi-arrow-right"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo"><span class="bracket">&lt;</span>AV<span class="bracket">/&gt;</span></div>
+        <p class="footer-text">Álamo Vinícius &copy; <span id="year">2026</span></p>
+        <div class="footer-links">
+          <a href="https://github.com/AlamoVinicius" target="_blank" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/in/alamovinicius/" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="mailto:alamo.cma22@gmail.com" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <p class="lightbox-caption"></p>
+    <button class="lightbox-btn lightbox-close" aria-label="Fechar"><i class="bi bi-x-lg"></i></button>
+    <button class="lightbox-btn lightbox-prev" aria-label="Anterior"><i class="bi bi-chevron-left"></i></button>
+    <img alt="">
+    <button class="lightbox-btn lightbox-next" aria-label="Próxima"><i class="bi bi-chevron-right"></i></button>
+  </div>
+
+  <script src="../script/case.js"></script>
+</body>
+</html>

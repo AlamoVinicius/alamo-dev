@@ -389,13 +389,76 @@
     <div class="container">
       <div class="section-header" data-aos="fade-up" data-aos-duration="600">
         <span class="section-tag" data-i18n="proj_tag">// projetos</span>
-        <h2 data-i18n="proj_title">Projetos</h2>
+        <h2 data-i18n="proj_title">Produtos que construí e opero</h2>
         <p class="section-desc" data-i18n="proj_desc">
-          Os projetos mais recentes são proprietários e confidenciais. Veja os projetos públicos e de estudo no GitHub.
+          Três produtos em produção, do banco de dados à loja de apps. Clique em um projeto para ver o case completo.
         </p>
       </div>
 
-      <div class="projects-grid">
+      <div class="featured-grid">
+
+        <!-- JuriWeb -->
+        <a class="featured-card" href="projetos/juriweb.html" data-aos="fade-up" data-aos-duration="700">
+          <div class="featured-media">
+            <video class="lazy-video" muted loop playsinline preload="none" poster="img/projects/juriweb/poster.webp">
+              <source src="media/juriweb.mp4" type="video/mp4">
+            </video>
+            <span class="featured-status"><span class="status-dot"></span> <span data-i18n="proj_live">Em produção</span></span>
+          </div>
+          <div class="featured-body">
+            <div class="featured-kicker">SaaS · Legaltech</div>
+            <h3>JuriWeb</h3>
+            <p data-i18n="proj_juriweb_desc">Gestão jurídica para escritórios: processos monitorados nos tribunais, workflow em Kanban com agenda e um módulo financeiro completo.</p>
+            <div class="project-tags">
+              <span>React</span><span>.NET 8</span><span>PostgreSQL</span><span>Stripe</span>
+            </div>
+            <span class="featured-cta"><span data-i18n="proj_read_case">Ler o case</span> <i class="bi bi-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <!-- Caixinha -->
+        <a class="featured-card" href="projetos/caixinha.html" data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">
+          <div class="featured-media">
+            <video class="lazy-video" muted loop playsinline preload="none" poster="img/projects/caixinha/poster.webp">
+              <source src="media/caixinha.mp4" type="video/mp4">
+            </video>
+            <span class="featured-status"><span class="status-dot"></span> <span data-i18n="proj_live">Em produção</span></span>
+          </div>
+          <div class="featured-body">
+            <div class="featured-kicker">Web app · PWA · Fintech</div>
+            <h3>Caixinha <small>· Bora Juntar</small></h3>
+            <p data-i18n="proj_caixinha_desc">O desafio da meta, digital: o app sorteia uma cartela de depósitos que soma exatamente o valor que você quer juntar, sozinho ou a dois.</p>
+            <div class="project-tags">
+              <span>Next.js 16</span><span>Supabase</span><span>Cloudflare</span><span>Pix</span>
+            </div>
+            <span class="featured-cta"><span data-i18n="proj_read_case">Ler o case</span> <i class="bi bi-arrow-right"></i></span>
+          </div>
+        </a>
+
+        <!-- Manejei -->
+        <a class="featured-card" href="projetos/manejei.html" data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
+          <div class="featured-media">
+            <video class="lazy-video" muted loop playsinline preload="none" poster="img/projects/manejei/poster.webp">
+              <source src="media/manejei.mp4" type="video/mp4">
+            </video>
+            <span class="featured-status"><span class="status-dot"></span> <span data-i18n="proj_play">Google Play</span></span>
+          </div>
+          <div class="featured-body">
+            <div class="featured-kicker">App mobile · Agro</div>
+            <h3>Manejei</h3>
+            <p data-i18n="proj_manejei_desc">App de gestão de rebanho offline-first: funciona no curral sem sinal e sincroniza sozinho quando a internet volta.</p>
+            <div class="project-tags">
+              <span>Flutter</span><span>PowerSync</span><span>Supabase</span><span>RevenueCat</span>
+            </div>
+            <span class="featured-cta"><span data-i18n="proj_read_case">Ler o case</span> <i class="bi bi-arrow-right"></i></span>
+          </div>
+        </a>
+
+      </div>
+
+      <h3 class="subsection-title" data-aos="fade-up" data-i18n="proj_more_title">Outros trabalhos</h3>
+
+      <div class="projects-grid compact">
 
         <!-- Placeholder 1 — ACG -->
         <div class="project-card placeholder" data-aos="fade-up" data-aos-duration="800">
@@ -429,24 +492,6 @@
             </p>
             <div class="project-tags">
               <span>React</span><span>React Native</span><span>Node.js</span><span>Legaltech</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Placeholder 3 — AI -->
-        <div class="project-card placeholder wip" data-aos="fade-up" data-aos-duration="800" data-aos-delay="150">
-          <div class="placeholder-icon ai">
-            <i class="bi bi-robot"></i>
-          </div>
-          <div class="project-info">
-            <span class="project-badge wip-badge" data-i18n="proj_wip">Em desenvolvimento</span>
-            <h3 data-i18n="proj_ai_title">AI Tool Integration</h3>
-            <p data-i18n="proj_ai_desc">
-              Arquitetura orientada a ferramentas com modelos de linguagem interpretando linguagem natural e
-              interagindo com APIs e serviços via MCP (Model Context Protocol).
-            </p>
-            <div class="project-tags">
-              <span>Node.js</span><span>Python</span><span>LLMs</span><span>MCP</span>
             </div>
           </div>
         </div>
@@ -544,7 +589,7 @@
         </div>
         <p class="footer-text">
           <span data-i18n="footer_text">Desenvolvido com</span> <span class="accent">♥</span>
-          <span data-i18n="footer_by">por Álamo Vinícius</span> &copy; 2024
+          <span data-i18n="footer_by">por Álamo Vinícius</span> &copy; <span id="year">2026</span>
         </p>
         <div class="footer-links">
           <a href="https://github.com/AlamoVinicius" target="_blank" aria-label="GitHub"><i class="bi bi-github"></i></a>
@@ -561,6 +606,11 @@
   <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
   <script src="script/script.js"></script>
   <script>
+    // Horizontal AOS animations start off-screen and cause sideways scroll on phones
+    if (window.innerWidth < 900) {
+      document.querySelectorAll('[data-aos="fade-left"], [data-aos="fade-right"]')
+        .forEach(el => el.setAttribute('data-aos', 'fade-up'))
+    }
     AOS.init({ easing: "ease-out-quart", once: true, offset: 80 });
   </script>
 

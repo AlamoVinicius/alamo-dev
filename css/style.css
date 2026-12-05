@@ -1082,11 +1082,6 @@ ul  { list-style: none; }
   color: #f87171;
   border-color: rgba(239,68,68,0.2);
 }
-.project-badge.wip-badge {
-  background: rgba(251,191,36,0.08);
-  color: #fbbf24;
-  border-color: rgba(251,191,36,0.2);
-}
 
 /* GitHub CTA card */
 .project-card.github-cta-card {
@@ -1125,6 +1120,156 @@ ul  { list-style: none; }
 @media (max-width: 760px) {
   .projects-grid { grid-template-columns: 1fr; }
   .project-card.placeholder { flex-direction: column; }
+}
+
+/* Featured projects */
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 4.5rem;
+}
+
+.featured-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--ease);
+}
+.featured-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-6px);
+  box-shadow: 0 18px 54px rgba(34,197,94,0.1);
+}
+
+.featured-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #05080f;
+  overflow: hidden;
+}
+.featured-media video,
+.featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.featured-card:hover .featured-media video { transform: scale(1.04); }
+
+.featured-status {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  background: rgba(8,12,20,0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--accent-border);
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-light);
+}
+.featured-status .status-dot { width: 7px; height: 7px; }
+
+.featured-body {
+  padding: 1.4rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.featured-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.featured-body h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.55rem;
+}
+.featured-body h3 small {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.featured-body p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-bottom: 1.1rem;
+  flex: 1;
+}
+
+.featured-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+.featured-cta i { transition: transform 0.3s ease; }
+.featured-card:hover .featured-cta i { transform: translateX(4px); }
+
+.subsection-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 1.4rem;
+}
+
+.projects-grid.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.projects-grid.compact .project-card.placeholder { flex-direction: column; }
+
+@media (max-width: 1024px) {
+  .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects-grid.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .featured-grid { grid-template-columns: minmax(0, 1fr); }
+  .projects-grid.compact { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ================================================
+   MOBILE FIXES
+================================================ */
+html, body { overflow-x: clip; }
+
+@media (max-width: 600px) {
+  .container { padding: 0 1rem; }
+  .navbar { padding: 0 1rem; }
+  .hero { padding: calc(var(--navbar-h) + 2rem) 1rem 5rem; }
+  .hero-role { font-size: 0.9rem; flex-wrap: wrap; }
+  .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .about-section, .skills-section, .experience-section,
+  .projects-section, .contact-section { padding: 4.5rem 0; }
+  .skills-category { padding: 1.25rem; }
+  .skills-grid { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 0.6rem; }
+  .timeline-item { grid-template-columns: 20px minmax(0, 1fr); gap: 0.85rem; }
+  .timeline-card { padding: 1.25rem; }
+  .contact-form-wrapper { padding: 1.4rem; }
+  .contact-card { padding: 1rem; min-width: 0; }
+  .contact-card a { word-break: break-all; }
+  .stat-item { padding: 0.9rem 1.2rem; flex: 1 1 40%; }
+  .stat-number { font-size: 2rem; }
+  .project-card.placeholder { padding: 1.3rem; }
 }
 
 /* ================================================

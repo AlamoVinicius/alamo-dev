@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manejei — Case | Álamo Vinícius</title>
+  <meta name="description" content="Como construí o Manejei: app de gestão de rebanho offline-first em Flutter, com PowerSync, Supabase, RevenueCat e atualizações OTA com Shorebird.">
+  <meta property="og:title" content="Manejei — Case | Álamo Vinícius">
+  <meta property="og:description" content="Gestão de rebanho offline-first. Flutter + PowerSync + Supabase.">
+  <meta property="og:image" content="../img/projects/manejei/feature.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/case.css" />
+  <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon">
+</head>
+
+<body class="case-page" style="--case-accent:#e8b04b">
+
+  <header class="navbar-wrapper" id="navbar">
+    <nav class="navbar">
+      <a class="nav-logo" href="../index.html"><span class="bracket">&lt;</span>AV<span class="bracket">/&gt;</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html#about" class="nav-link">Sobre</a></li>
+        <li><a href="../index.html#projects" class="nav-link active">Projetos</a></li>
+        <li><a href="../index.html#contact" class="nav-link">Contato</a></li>
+        <li><a href="../docs/Profile.pdf" download class="nav-cta"><i class="bi bi-download"></i> CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="case-back"><i class="bi bi-arrow-left"></i> voltar aos projetos</a>
+        <div class="case-head">
+          <div>
+            <div class="case-kicker">App mobile · Agro</div>
+            <h1 class="case-title"><img src="../img/projects/manejei/icon.png" alt="">Manejei</h1>
+            <p class="case-lead">
+              O caderno da fazenda no celular. Lotes, pesagens, vacinas, reprodução e a ficha de cada animal, num app
+              que funciona no curral <strong style="color:var(--text-primary)">sem sinal</strong> e sincroniza sozinho
+              quando a internet volta.
+            </p>
+          </div>
+          <div class="case-actions">
+            <a href="https://manejei.com.br" target="_blank" rel="noopener" class="btn btn-primary"><i class="bi bi-box-arrow-up-right"></i> Ver em produção</a>
+            <a href="https://play.google.com/store/apps/details?id=com.manejei.app" target="_blank" rel="noopener" class="btn btn-outline"><i class="bi bi-google-play"></i> Google Play</a>
+          </div>
+        </div>
+
+        <dl class="case-meta">
+          <div><dt>Papel</dt><dd>Solo · full stack</dd></div>
+          <div><dt>Status</dt><dd>Google Play</dd></div>
+          <div><dt>Plataforma</dt><dd>Android (Flutter)</dd></div>
+          <div><dt>Modelo</dt><dd>Free + Pro (assinatura)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="container case-layout">
+        <article class="case-article">
+
+          <section>
+            <h2><span class="num">01</span>O problema</h2>
+            <p>
+              Na pecuária, quem anota a pesagem, a vacina ou o parto está no curral, de bota, com o celular sem sinal.
+              Os apps do mercado ou exigem internet o tempo todo ou são planilhas disfarçadas. Resultado: o dado vai
+              para o caderno de papel e nunca chega ao sistema.
+            </p>
+            <p>
+              O Manejei parte da premissa contrária. <strong>O celular é a fonte da verdade.</strong> Tudo é lido e
+              gravado no banco local, e a nuvem é só para onde os dados vão quando dá. Lote, pesagem em série
+              ("modo tronco": brinco, peso, salvar e próximo), sanitário com carência e lembretes, reprodução com
+              previsão de parto, fotos e ficha do animal em PDF: tudo offline.
+            </p>
+          </section>
+
+          <section>
+            <h2><span class="num">02</span>Vídeo</h2>
+            <div class="case-video vertical">
+              <video class="lazy-video" muted loop playsinline controls preload="none" poster="../img/projects/manejei/01-inicio.webp">
+                <source src="../media/manejei-promo.mp4" type="video/mp4">
+              </video>
+            </div>
+          </section>
+
+          <section>
+            <h2><span class="num">03</span>Arquitetura offline-first</h2>
+            <p>
+              O app em <strong>Flutter</strong> (Riverpod + go_router) lê e escreve num <strong>SQLite local</strong>.
+              O <strong>PowerSync</strong> sincroniza esse banco com o <strong>Postgres do Supabase</strong> usando
+              Sync Streams por fazenda. Algumas decisões que fazem isso funcionar no mundo real:
+            </p>
+            <ul>
+              <li><strong>UUIDs gerados no cliente</strong> e soft delete (<code>deleted_at</code>), para criar e apagar registros sem servidor.</li>
+              <li>Upload em lotes de até 1000 linhas e resolução <em>last-write-wins</em>.</li>
+              <li>O que o servidor recusa não some: vai para uma tabela local de rejeições, que aparece na tela "Envio dos registros".</li>
+              <li>Ordem de deploy explícita: a <strong>migration sobe antes do app</strong>. Do contrário, a fila de sync trava com colunas que o servidor ainda não conhece.</li>
+              <li>Fotos comprimidas no aparelho e enviadas depois por uma fila de anexos, num bucket privado separado por fazenda.</li>
+            </ul>
+            <figure class="case-figure">
+              <img src="../img/projects/manejei/feature.webp" alt="Arte de divulgação do Manejei" loading="lazy"
+                data-zoom="../img/projects/manejei/feature.webp" data-caption="Manejei: gestão de rebanho no celular">
+            </figure>
+          </section>
+
+          <section>
+            <h2><span class="num">04</span>Multi-fazenda, equipe e segurança</h2>
+            <p>
+              Um produtor pode ter várias fazendas, e cada fazenda tem Dono e Colaboradores. O isolamento é feito no
+              banco, não na UI: um <strong>event trigger força RLS em toda tabela nova</strong>, e as chaves
+              estrangeiras são compostas por <code>(farm_id, id)</code>, o que torna impossível um registro apontar
+              para o animal de outra fazenda. Os convites saem por e-mail via Edge Function. Testes SQL de guarda
+              rodam junto com as migrations.
+            </p>
+          </section>
+
+          <section>
+            <h2><span class="num">05</span>Desafios técnicos</h2>
+            <div class="challenges">
+              <div class="challenge">
+                <h4><i class="bi bi-speedometer2"></i> 20 mil animais no celular</h4>
+                <p>Testado com 20 mil animais: a lista pagina em cerca de 55 ms e a busca por brinco responde em cerca de 37 ms, tudo local.</p>
+              </div>
+              <div class="challenge">
+                <h4><i class="bi bi-credit-card"></i> Assinatura na Play</h4>
+                <p>RevenueCat → webhook numa Edge Function → plano no Supabase. Os limites do plano são checados no servidor, não só no app.</p>
+              </div>
+              <div class="challenge">
+                <h4><i class="bi bi-cloud-arrow-down"></i> Atualização sem loja</h4>
+                <p>Toda versão de loja sai por <code>shorebird release</code>. Correções em Dart chegam por patch OTA, e só plugin nativo exige versão nova na loja.</p>
+              </div>
+              <div class="challenge">
+                <h4><i class="bi bi-file-earmark-pdf"></i> PDF offline</h4>
+                <p>A ficha do animal é gerada no aparelho, com fontes embutidas e marca d'água, pronta para mandar no WhatsApp.</p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2><span class="num">06</span>Galeria</h2>
+            <div class="gallery phones">
+              <button data-zoom="../img/projects/manejei/01-inicio.webp" data-caption="Início: rebanho e composição"><img src="../img/projects/manejei/01-inicio.webp" alt="Início" loading="lazy"><span>Início</span></button>
+              <button data-zoom="../img/projects/manejei/02-lotes.webp" data-caption="Lotes"><img src="../img/projects/manejei/02-lotes.webp" alt="Lotes" loading="lazy"><span>Lotes</span></button>
+              <button data-zoom="../img/projects/manejei/03-pesagem.webp" data-caption="Pesagem e ganho do lote"><img src="../img/projects/manejei/03-pesagem.webp" alt="Pesagem" loading="lazy"><span>Pesagem</span></button>
+              <button data-zoom="../img/projects/manejei/04-ficha.webp" data-caption="Ficha do animal"><img src="../img/projects/manejei/04-ficha.webp" alt="Ficha do animal" loading="lazy"><span>Ficha do animal</span></button>
+              <button data-zoom="../img/projects/manejei/05-sanitario.webp" data-caption="Sanitário: vacinas e carência"><img src="../img/projects/manejei/05-sanitario.webp" alt="Sanitário" loading="lazy"><span>Sanitário</span></button>
+              <button data-zoom="../img/projects/manejei/06-reproducao.webp" data-caption="Reprodução e previsão de parto"><img src="../img/projects/manejei/06-reproducao.webp" alt="Reprodução" loading="lazy"><span>Reprodução</span></button>
+            </div>
+          </section>
+
+          <section>
+            <h2><span class="num">07</span>O que eu levo desse projeto</h2>
+            <p>
+              Offline-first não é um recurso que se adiciona depois: ele decide o schema, os IDs, a ordem de deploy e
+              até o texto dos erros. Também aprendi a <strong>segurar custo</strong>. O app roda nos planos gratuitos
+              do Supabase e do PowerSync até o primeiro cliente pagante, e cada decisão de infra passou por essa régua.
+            </p>
+          </section>
+        </article>
+
+        <aside class="case-aside">
+          <div class="aside-card">
+            <h3>Stack</h3>
+            <dl class="stack-list">
+              <div><dt>App</dt><dd><span>Flutter</span><span>Riverpod</span><span>go_router</span><span>SQLite</span><span>fl_chart</span><span>pdf</span></dd></div>
+              <div><dt>Sync e back-end</dt><dd><span>PowerSync</span><span>Supabase</span><span>Postgres + RLS</span><span>Edge Functions</span></dd></div>
+              <div><dt>Monetização e entrega</dt><dd><span>RevenueCat</span><span>Shorebird</span><span>Google Play</span></dd></div>
+              <div><dt>Web e marketing</dt><dd><span>Next.js 16</span><span>Vercel</span><span>Resend</span><span>Remotion</span></dd></div>
+            </dl>
+          </div>
+          <div class="aside-card">
+            <h3>Links</h3>
+            <div class="aside-links">
+              <a href="https://manejei.com.br" target="_blank" rel="noopener"><i class="bi bi-globe2"></i> manejei.com.br</a>
+              <a href="https://play.google.com/store/apps/details?id=com.manejei.app" target="_blank" rel="noopener"><i class="bi bi-google-play"></i> Google Play</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="case-next">
+      <div class="container next-grid">
+        <a class="next-link" href="juriweb.html"><div><small>Próximo projeto</small><strong>JuriWeb</strong></div><i class="bi bi-arrow-right"></i></a>
+        <a class="next-link" href="caixinha.html"><div><small>Também veja</small><strong>Caixinha · Bora Juntar</strong></div><i class="bi bi-arrow-right"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo"><span class="bracket">&lt;</span>AV<span class="bracket">/&gt;</span></div>
+        <p class="footer-text">Álamo Vinícius &copy; <span id="year">2026</span></p>
+        <div class="footer-links">
+          <a href="https://github.com/AlamoVinicius" target="_blank" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/in/alamovinicius/" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="mailto:alamo.cma22@gmail.com" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <p class="lightbox-caption"></p>
+    <button class="lightbox-btn lightbox-close" aria-label="Fechar"><i class="bi bi-x-lg"></i></button>
+    <button class="lightbox-btn lightbox-prev" aria-label="Anterior"><i class="bi bi-chevron-left"></i></button>
+    <img alt="">
+    <button class="lightbox-btn lightbox-next" aria-label="Próxima"><i class="bi bi-chevron-right"></i></button>
+  </div>
+
+  <script src="../script/case.js"></script>
+</body>
+</html>

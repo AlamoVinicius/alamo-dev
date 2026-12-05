@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caixinha (Bora Juntar) — Case | Álamo Vinícius</title>
+  <meta name="description" content="Como construí a Caixinha / Bora Juntar: o desafio da meta em versão digital. Next.js 16 estático no Cloudflare Workers, Supabase, Web Push e Pix.">
+  <meta property="og:title" content="Caixinha (Bora Juntar) — Case | Álamo Vinícius">
+  <meta property="og:description" content="O desafio da meta, digital. Next.js 16 + Supabase + Cloudflare Workers.">
+  <meta property="og:image" content="../img/projects/caixinha/landing.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/case.css" />
+  <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon">
+</head>
+
+<body class="case-page" style="--case-accent:#2dd4bf">
+
+  <header class="navbar-wrapper" id="navbar">
+    <nav class="navbar">
+      <a class="nav-logo" href="../index.html"><span class="bracket">&lt;</span>AV<span class="bracket">/&gt;</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html#about" class="nav-link">Sobre</a></li>
+        <li><a href="../index.html#projects" class="nav-link active">Projetos</a></li>
+        <li><a href="../index.html#contact" class="nav-link">Contato</a></li>
+        <li><a href="../docs/Profile.pdf" download class="nav-cta"><i class="bi bi-download"></i> CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="case-back"><i class="bi bi-arrow-left"></i> voltar aos projetos</a>
+        <div class="case-head">
+          <div>
+            <div class="case-kicker">Web app · PWA · Finanças pessoais</div>
+            <h1 class="case-title">Caixinha <span style="color:var(--text-muted);font-weight:600;font-size:0.5em">· Bora Juntar</span></h1>
+            <p class="case-lead">
+              O "desafio da meta" em versão digital. Você define quanto quer juntar e em quantos depósitos, e o app
+              sorteia uma cartela de valores que somam exatamente a meta. Funciona sozinho, a dois ou em família.
+            </p>
+          </div>
+          <div class="case-actions">
+            <a href="https://borajuntar.alamoinovatech.workers.dev/" target="_blank" rel="noopener" class="btn btn-primary"><i class="bi bi-box-arrow-up-right"></i> Ver em produção</a>
+          </div>
+        </div>
+
+        <dl class="case-meta">
+          <div><dt>Papel</dt><dd>Produto, design e código</dd></div>
+          <div><dt>Status</dt><dd>Em produção</dd></div>
+          <div><dt>Plataforma</dt><dd>Web mobile-first + PWA</dd></div>
+          <div><dt>Modelo</dt><dd>Grátis + Pro via Pix</dd></div>
+        </dl>
+
+        <div class="case-video">
+          <video class="lazy-video" muted loop playsinline controls preload="none" poster="../img/projects/caixinha/poster.webp">
+            <source src="../media/caixinha.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="container case-layout">
+        <article class="case-article">
+
+          <section>
+            <h2><span class="num">01</span>A ideia</h2>
+            <p>
+              O desafio dos envelopes viralizou entre casais: uma cartela com dezenas de valores e, a cada depósito,
+              um quadradinho riscado. Funciona porque é concreto e meio divertido. Mas a cartela é de papel, ninguém
+              sabe quanto já rendeu e, quando são duas pessoas, sempre fica a dúvida de quem depositou o quê.
+            </p>
+            <p>
+              A Caixinha leva isso pro celular. Uma decisão de produto veio antes de qualquer código:
+              <strong>o app não guarda dinheiro</strong>. O dinheiro fica no banco da pessoa, e o app só registra.
+              Isso mantém o produto fora da regulação do Banco Central e tira do caminho a maior barreira de confiança.
+            </p>
+          </section>
+
+          <section>
+            <h2><span class="num">02</span>Como funciona</h2>
+            <ul>
+              <li>Um assistente em 4 passos (objetivo, valores, rendimento, cartela) define meta, número de depósitos, mínimo e máximo.</li>
+              <li>O app <strong>sorteia a cartela</strong> com valores "redondos" que fecham a meta no centavo.</li>
+              <li>Na hora de depositar, um <strong>dado 3D com som</strong> sorteia qual quadradinho fica para hoje.</li>
+              <li>Caixinha compartilhada: cada participante marca o próprio depósito e pode anexar o comprovante.</li>
+              <li>Estimativa de rendimento, que se ajusta quando a pessoa informa o saldo real, além de conquistas e 8 temas.</li>
+            </ul>
+            <figure class="case-figure">
+              <img src="../img/projects/caixinha/landing.webp" alt="Landing do Bora Juntar com simulador de cartela" loading="lazy"
+                data-zoom="../img/projects/caixinha/landing.webp" data-caption="Landing com simulador: dá para testar a cartela sem criar conta">
+              <figcaption>A landing tem um simulador: dá para sortear uma cartela antes de criar conta.</figcaption>
+            </figure>
+          </section>
+
+          <section>
+            <h2><span class="num">03</span>Engenharia</h2>
+            <h3>Next.js estático rodando de graça na borda</h3>
+            <p>
+              O app é <strong>Next.js 16 (React 19) em export estático</strong>, servido como assets puros pelo
+              <strong>Cloudflare Workers</strong>. O plano gratuito limita o Worker a 10 ms de CPU, então rodar SSR
+              com OpenNext não fechava a conta. O preço da escolha: nada de Server Actions, Route Handlers ou
+              middleware. As rotas com id usam query string (<code>/app/caixinha?id=</code>) e a guarda de rota roda no
+              cliente. Por isso <strong>a segurança de verdade mora no Postgres</strong>: RLS em todas as tabelas e
+              RPCs <code>security definer</code> para as regras sensíveis (plano Pro, limites, convites).
+            </p>
+            <h3>O gerador da cartela</h3>
+            <p>
+              Parece simples ("sortear números que somem X"), mas tem restrições que brigam entre si: soma exata,
+              cada valor entre o mínimo e o máximo, e um passo "redondo" (R$ 50, 10, 5 ou 1) que muda conforme a meta.
+              A aleatoriedade é criptográfica e o dinheiro sempre trafega em <strong>centavos inteiros</strong>. Quando
+              a combinação é impossível, o app não falha em silêncio: ele <strong>sugere ajustes</strong> (mais
+              depósitos, outro máximo) que fazem a cartela fechar.
+            </p>
+            <h3>Notificações sem Firebase</h3>
+            <p>
+              São três canais: o sininho no app, e-mail via <strong>Resend</strong> com cota de no máximo um e-mail
+              por pessoa por dia (controlada no banco) e <strong>Web Push com VAPID</strong>, com service worker
+              próprio e sem Firebase. No iOS, o push só funciona com o PWA instalado, e a UI explica isso.
+            </p>
+            <h3>Pix com liberação na hora</h3>
+            <p>
+              O Pro vitalício é pago por <strong>Pix via Mercado Pago</strong>. Uma Edge Function cria a cobrança, o
+              webhook confirma o pagamento e o app escuta a mudança por <strong>Realtime</strong> (com polling de
+              reserva). A pessoa paga e o Pro libera sem precisar recarregar a página.
+            </p>
+            <figure class="case-figure">
+              <img src="../img/projects/caixinha/dado.webp" alt="Sorteio do depósito com dado 3D" loading="lazy" style="max-width:520px;margin:0 auto;display:block"
+                data-zoom="../img/projects/caixinha/dado.webp" data-caption="Qual depósito hoje? O dado sorteia um quadradinho ainda livre">
+            </figure>
+          </section>
+
+          <section>
+            <h2><span class="num">04</span>Desafios e decisões</h2>
+            <div class="challenges">
+              <div class="challenge">
+                <h4><i class="bi bi-cpu"></i> 10 ms de CPU</h4>
+                <p>O export estático no plano free do Workers custa zero, mas exige repensar rotas e mover toda a autorização para RLS e RPCs.</p>
+              </div>
+              <div class="challenge">
+                <h4><i class="bi bi-calculator"></i> Soma exata, valores redondos</h4>
+                <p>Uma checagem de viabilidade antes do sorteio e sugestões automáticas quando a meta não fecha com os limites escolhidos.</p>
+              </div>
+              <div class="challenge">
+                <h4><i class="bi bi-graph-up-arrow"></i> Rendimento honesto</h4>
+                <p>A taxa estimada é recalculada a partir do saldo real informado. Saques distorcem essa conta e ganharam uma spec própria.</p>
+              </div>
+              <div class="challenge">
+                <h4><i class="bi bi-shield-check"></i> Testar a segurança</h4>
+                <p>Vitest para a lógica de cálculo, Playwright para os fluxos e <strong>pgTAP</strong> para provar que a RLS bloqueia o que deve bloquear.</p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2><span class="num">05</span>Galeria</h2>
+            <p>Telas reais do app em produção (fotos de perfil borradas).</p>
+            <div class="gallery mobile">
+              <button data-zoom="../img/projects/caixinha/lista.webp" data-caption="Minhas caixinhas"><img src="../img/projects/caixinha/lista.webp" alt="Lista de caixinhas" loading="lazy"><span>Minhas caixinhas</span></button>
+              <button data-zoom="../img/projects/caixinha/detalhe.webp" data-caption="Caixinha: saldo, rendimento e conquistas"><img src="../img/projects/caixinha/detalhe.webp" alt="Detalhe da caixinha" loading="lazy"><span>Saldo e conquistas</span></button>
+              <button data-zoom="../img/projects/caixinha/cartela.webp" data-caption="Cartela com depósitos marcados e comprovantes"><img src="../img/projects/caixinha/cartela.webp" alt="Cartela" loading="lazy"><span>Cartela</span></button>
+              <button data-zoom="../img/projects/caixinha/dado.webp" data-caption="Sorteio do depósito do dia"><img src="../img/projects/caixinha/dado.webp" alt="Dado" loading="lazy"><span>Dado do dia</span></button>
+              <button data-zoom="../img/projects/caixinha/nova-1.webp" data-caption="Nova caixinha: objetivo"><img src="../img/projects/caixinha/nova-1.webp" alt="Assistente: objetivo" loading="lazy"><span>Assistente: objetivo</span></button>
+              <button data-zoom="../img/projects/caixinha/nova-cartela.webp" data-caption="Nova caixinha: cartela sorteada"><img src="../img/projects/caixinha/nova-cartela.webp" alt="Assistente: cartela" loading="lazy"><span>Assistente: cartela</span></button>
+            </div>
+          </section>
+
+          <section>
+            <h2><span class="num">06</span>O que eu levo desse projeto</h2>
+            <p>
+              Foi o projeto em que mais apliquei <strong>desenvolvimento guiado por spec</strong>. Escrevi antes de
+              codar os documentos de produto, telas, regras de cálculo, modelo de dados e infra, e fiz um protótipo
+              em HTML puro. Com isso, decisões que costumam aparecer no meio do caminho (como "e se a meta não
+              fechar?") já estavam respondidas no papel.
+            </p>
+          </section>
+        </article>
+
+        <aside class="case-aside">
+          <div class="aside-card">
+            <h3>Stack</h3>
+            <dl class="stack-list">
+              <div><dt>Front-end</dt><dd><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Tailwind v4</span><span>shadcn/ui</span></dd></div>
+              <div><dt>Back-end</dt><dd><span>Supabase</span><span>Postgres + RLS</span><span>Edge Functions</span><span>Realtime</span><span>pg_cron</span></dd></div>
+              <div><dt>Infra</dt><dd><span>Cloudflare Workers</span><span>Turnstile</span><span>PWA</span></dd></div>
+              <div><dt>Integrações</dt><dd><span>Mercado Pago Pix</span><span>Resend</span><span>Web Push</span><span>PostHog</span></dd></div>
+              <div><dt>Testes</dt><dd><span>Vitest</span><span>Playwright</span><span>pgTAP</span></dd></div>
+            </dl>
+          </div>
+          <div class="aside-card">
+            <h3>Links</h3>
+            <div class="aside-links">
+              <a href="https://borajuntar.alamoinovatech.workers.dev/" target="_blank" rel="noopener"><i class="bi bi-globe2"></i> Abrir o Bora Juntar</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="case-next">
+      <div class="container next-grid">
+        <a class="next-link" href="manejei.html"><div><small>Próximo projeto</small><strong>Manejei</strong></div><i class="bi bi-arrow-right"></i></a>
+        <a class="next-link" href="juriweb.html"><div><small>Também veja</small><strong>JuriWeb</strong></div><i class="bi bi-arrow-right"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo"><span class="bracket">&lt;</span>AV<span class="bracket">/&gt;</span></div>
+        <p class="footer-text">Álamo Vinícius &copy; <span id="year">2026</span></p>
+        <div class="footer-links">
+          <a href="https://github.com/AlamoVinicius" target="_blank" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/in/alamovinicius/" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="mailto:alamo.cma22@gmail.com" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <p class="lightbox-caption"></p>
+    <button class="lightbox-btn lightbox-close" aria-label="Fechar"><i class="bi bi-x-lg"></i></button>
+    <button class="lightbox-btn lightbox-prev" aria-label="Anterior"><i class="bi bi-chevron-left"></i></button>
+    <img alt="">
+    <button class="lightbox-btn lightbox-next" aria-label="Próxima"><i class="bi bi-chevron-right"></i></button>
+  </div>
+
+  <script src="../script/case.js"></script>
+</body>
+</html>
