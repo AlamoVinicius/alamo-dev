@@ -16,7 +16,7 @@
 
 > Desenvolvedor Full Stack Web & Mobile com **3+ anos** de experiência em aplicações modernas e escaláveis.
 > Especialista em **JavaScript / TypeScript**, **Flutter** e **integração com IA via MCP**.
-> Atualmente na **ACG Fintech** (PagCorp) · São Paulo, Brasil · ✅ Disponível para projetos
+> Atualmente na **ACG Fintech** (PagCorp) · São Paulo, Brasil
 
 ---
 
