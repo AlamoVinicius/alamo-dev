@@ -12,7 +12,6 @@ const translations = {
     hero_greeting:  "Olá, eu sou",
     hero_desc:      "Desenvolvedor Full Stack Web & Mobile com experiência em aplicações modernas e escaláveis. Especialista em JavaScript, TypeScript, Flutter e integração com IA.",
     hero_cta_projects: "Ver Projetos",
-    hero_available: "Disponível para projetos",
     hero_scroll:    "Role para baixo",
 
     stat_exp:       "Anos de experiência",
@@ -28,7 +27,6 @@ const translations = {
     about_cv:          "Baixar Currículo",
     about_card_skills: "Especialidades",
     about_card_info:   "Informações",
-    about_available:   "Disponível para projetos",
 
     skills_tag:     "// tecnologias",
     skills_title:   "Stack & Ferramentas",
@@ -97,7 +95,6 @@ const translations = {
     hero_greeting:  "Hi, I'm",
     hero_desc:      "Full Stack Web & Mobile Developer experienced in building modern, scalable applications. Specialist in JavaScript, TypeScript, Flutter, and AI integration.",
     hero_cta_projects: "View Projects",
-    hero_available: "Available for projects",
     hero_scroll:    "Scroll down",
 
     stat_exp:       "Years of experience",
@@ -113,7 +110,6 @@ const translations = {
     about_cv:          "Download Resume",
     about_card_skills: "Specialties",
     about_card_info:   "Info",
-    about_available:   "Available for projects",
 
     skills_tag:     "// technologies",
     skills_title:   "Stack & Tools",
